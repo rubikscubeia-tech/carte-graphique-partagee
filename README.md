@@ -71,3 +71,11 @@ Sur un planning de test commun, aucune réservation acceptée ne chevauche
 une autre ni ne sort des créneaux du propriétaire, et un travail de test
 tourne dans la boîte isolée sans pouvoir lire un fichier témoin placé
 hors de la boîte, tests relancés par une autre IA.
+
+## Licence — pas d'usage commercial
+
+Ce projet est partagé pour aider. Chacun peut l'utiliser, le copier, le modifier et le redistribuer gratuitement, pour un usage personnel, associatif, éducatif ou de recherche.
+
+L'usage commercial est interdit : personne ne peut s'en servir pour faire payer des gens.
+
+Texte complet : [LICENSE](LICENSE) (PolyForm Noncommercial 1.0.0).
