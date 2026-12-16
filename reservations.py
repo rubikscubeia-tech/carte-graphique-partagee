@@ -32,6 +32,14 @@ class Planning:
         self.reservations.sort()
         return True, "réservation acceptée"
 
+    def annuler(self, debut, fin, demandeur):
+        """Annule une réservation du demandeur et libère le créneau."""
+        for r in self.reservations:
+            if r[0] == debut and r[1] == fin and r[2] == demandeur:
+                self.reservations.remove(r)
+                return True, "réservation annulée, créneau libéré"
+        return False, "aucune réservation de ce demandeur sur ce créneau"
+
     def libres(self):
         """Morceaux encore libres dans les créneaux déclarés."""
         resultat = []

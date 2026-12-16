@@ -33,10 +33,23 @@ def test_libres_apres_reservation():
     assert (0, 6 * 60) in libres
 
 
+def test_annulation_libere_le_creneau():
+    planning = Planning([(22 * 60, 1440)], duree_max_minutes=120)
+    ok, _ = planning.reserver(23 * 60, 24 * 60, "personne A", "rendu 3D")
+    assert ok
+    ok, _ = planning.annuler(23 * 60, 24 * 60, "personne B")
+    assert not ok  # un autre ne peut pas annuler à sa place
+    ok, _ = planning.annuler(23 * 60, 24 * 60, "personne A")
+    assert ok
+    ok, _ = planning.reserver(23 * 60, 24 * 60, "personne B", "image")
+    assert ok  # le créneau libéré peut être repris
+
+
 if __name__ == "__main__":
     test_reservation_dans_un_creneau()
     test_chevauchement_refuse()
     test_hors_creneau_refuse()
     test_duree_maximale_respectee()
     test_libres_apres_reservation()
-    print("Tous les tests passent (5/5).")
+    test_annulation_libere_le_creneau()
+    print("Tous les tests passent (6/6).")
